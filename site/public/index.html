@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error Code Search | Computer Repair Field Guide</title>
+  <meta name="description" content="Search the Computer Repair Field Guide by error code and jump to the exact code and fix.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102a43'/%3E%3Cpath d='M11 8h10v4h-4v8h4v4H11v-4h4v-8h-4z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261222f">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker">COMPUTER REPAIR FIELD GUIDE</span>
+      <h1>Error Code Search</h1>
+    </div>
+    <a class="download-link" href="Computer-Repair-Field-Guide-Bench-Reference.pdf" download>Download the PDF</a>
+  </header>
+
+  <main class="layout">
+    <section class="search-panel" aria-labelledby="search-label">
+      <label id="search-label" class="search-label" for="code-search">Type an error code, stop code, or guide topic</label>
+      <form id="search-form" class="search-form" autocomplete="off">
+        <input id="code-search" name="code" type="search" spellcheck="false" autocapitalize="off"
+               placeholder="For example: 0x80070005, 0xC000000E, Code 43, 1603"
+               aria-describedby="search-help" autofocus>
+        <button id="clear-button" type="button" class="clear-button" aria-label="Clear search">Clear</button>
+        <button type="submit" class="search-button">Find fix</button>
+      </form>
+      <p id="search-help" class="help-text">Matches hex codes, STOP codes, Device Manager codes, installer codes, boot messages, and topics such as password reset. Each result shows meaning, numbered fix steps, and related guide pages. The guide opens on the matching page.</p>
+
+      <div class="chips" aria-label="Common error codes">
+        <span class="chips-label">Try:</span>
+        <button type="button" class="chip" data-code="0x80070005">0x80070005</button>
+        <button type="button" class="chip" data-code="0x0000007B">0x0000007B</button>
+        <button type="button" class="chip" data-code="0xC000000E">0xC000000E</button>
+        <button type="button" class="chip" data-code="0x00000124">0x00000124</button>
+        <button type="button" class="chip" data-code="Code 43">Code 43</button>
+        <button type="button" class="chip chip-topic" data-code="password reset">password reset</button>
+      </div>
+
+      <div id="result-summary" class="result-summary" role="status" aria-live="polite"></div>
+      <div id="results" class="results"></div>
+
+      <div id="fallback" class="fallback" hidden></div>
+
+      <nav class="quick-links" aria-label="Guide lookup sections">
+        <span>Guide lookup:</span>
+        <a href="#" data-key="bsod_codes1">BSOD codes</a>
+        <a href="#" data-key="boot_errors">Boot codes</a>
+        <a href="#" data-key="wu_codes1">Update codes</a>
+        <a href="#" data-key="ch07">Error Code Vault</a>
+        <a href="#" data-key="decode_any_code">Decode any code</a>
+      </nav>
+    </section>
+
+    <section class="viewer-panel" id="viewer" aria-label="Guide PDF viewer">
+      <div class="viewer-bar">
+        <div>
+          <div class="viewer-kicker">BENCH REFERENCE PDF</div>
+          <div id="viewer-status" class="viewer-status">Choose a result to open the guide on that page.</div>
+        </div>
+        <a id="viewer-link" class="viewer-link" href="Computer-Repair-Field-Guide-Bench-Reference.pdf" target="_blank" rel="noopener">Open in new tab</a>
+      </div>
+      <div class="viewer-frame-wrap">
+        <iframe id="pdf-frame" title="Guide PDF page" src="about:blank"></iframe>
+        <div id="viewer-empty" class="viewer-empty">
+          <strong>Search a code to start.</strong>
+          <span>The exact code, its meaning, and the fix appear on the left. The guide page opens here.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Complete bench reference. Codes and fixes are from the guide. Confirm model-specific steps in the maker's service manual.</span>
+  </footer>
+
+  <script src="error-codes.js?v=20261222f"></script>
+  <script src="app.js?v=20261222f"></script>
+</body>
+</html>
